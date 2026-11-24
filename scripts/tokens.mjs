@@ -18,7 +18,7 @@
 // form, comments and key order; a key the file lacks is added to its group
 // (or a new group, or the end of a flat file).
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const HWB = /^hwb\([^()]+\)$/u
@@ -297,7 +297,11 @@ function main([mode, file, input, ...flags]) {
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+const isMain =
+  process.argv[1] !== undefined &&
+  realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
+
+if (isMain) {
   try {
     console.log(main(process.argv.slice(2)))
   } catch (error) {

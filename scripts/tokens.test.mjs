@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 
 import { create, format, read, write } from './tokens.mjs'
 
@@ -133,4 +138,14 @@ test('a new file is nested by default, flat on request, and reads back', () => {
   const flatFile = create(expected, { isFlat: true })
   assert.deepEqual(read(flatFile), expected)
   assert.equal(format(flatFile), 'flat')
+})
+
+test('run as a command, it answers', () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'tokens-'))
+  const file = path.join(directory, 'tokens.jsonc')
+  writeFileSync(file, nested)
+  const output = execFileSync(process.execPath, [fileURLToPath(new URL('tokens.mjs', import.meta.url)), 'format', file], {
+    encoding: 'utf8',
+  })
+  assert.equal(output.trim(), '"nested"')
 })
