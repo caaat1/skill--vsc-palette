@@ -11,8 +11,13 @@ open at once, each needing its own recognizable workbench colors.
 
 ## How it works
 
-- `.vscode/palette.hwb.jsonc` holds the palette as CSS `hwb()` design tokens —
-  the committed **single source of truth**, human-readable and hand-editable.
+- A token file under `.vscode` (by house layout
+  `.vscode/settings/workbench.colorCustomizations.hwb.jsonc`) holds the
+  palette as CSS `hwb()` design tokens — the committed **single source of
+  truth**, human-readable and hand-editable. It nests each colour ID under
+  its prefix (`"statusBar": { "background": … }`); flat files keyed by the
+  full ID (`"statusBar.background"`) read too. `scripts/tokens.mjs` reads
+  and writes either form by key path, keeping comments and order.
 - The hex values in `settings.json` `workbench.colorCustomizations` are a
   **one-way projection** of the tokens, updated by surgical value-level edits
   that preserve every comment and formatting choice.
