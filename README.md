@@ -1,5 +1,10 @@
 # vsc-palette
 
+> **Superseded and archived.** Its successor is
+> [hwb-workbench](https://github.com/caaat1/npm--workbench-color-customizations--hwb),
+> which keeps the palette as typed TypeScript and has a Claude skill of its
+> own, including the move from this skill's token file.
+
 An Agent Skill implementing a **design-token pipeline for VS Code workbench
 theming** — agent-orchestrated, with deterministic tool execution and drift
 reconciliation.
